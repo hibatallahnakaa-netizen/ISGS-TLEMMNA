@@ -1,9 +1,10 @@
 
 import { Link } from 'react-router-dom';
+import '../styles/activities.css';
 
 function Contact() {
   return (
-    <div className="container mt-4 mb-5">
+    <div className="container mt-4 mb-5 tlemmna-page">
 
       <div className="text-center mb-4">
 

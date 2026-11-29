@@ -2,6 +2,7 @@
 import { useNavigate, Link } from 'react-router-dom';
 import ActivityForm from '../components/ActivityForm';
 import { addActivity } from '../api';
+import '../styles/activities.css';
 
 function AddActivity() {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ function AddActivity() {
   };
 
   return (
-    <div className="container mt-4">
+    <div className="container mt-4 tlemmna-page">
 
       <div className="row justify-content-center">
 

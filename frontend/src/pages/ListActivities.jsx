@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Detail from '../components/Detail';
 import { getActivities, deleteActivity } from '../api';
+import '../styles/activities.css';
 
 function ListActivities() {
   const [activities, setActivities] = useState([]);
@@ -42,7 +43,7 @@ function ListActivities() {
   };
 
   return (
-    <div className="container mt-4">
+    <div className="container mt-4 tlemmna-page">
 
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h1>Activities</h1>

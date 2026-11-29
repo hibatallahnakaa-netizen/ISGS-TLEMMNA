@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import ActivityForm from '../components/ActivityForm';
 import { getActivityById, updateActivity } from '../api';
+import '../styles/activities.css';
 
 function EditActivity() {
   const { id } = useParams();
@@ -41,7 +42,7 @@ function EditActivity() {
   };
 
   return (
-    <div className="container mt-4">
+    <div className="container mt-4 tlemmna-page">
 
       <div className="row justify-content-center">
 

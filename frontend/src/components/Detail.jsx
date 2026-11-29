@@ -32,7 +32,7 @@ function Detail({
   };
 
   return (
-    <div className="card shadow-sm mb-3 h-100">
+    <div className="card activity-card shadow-sm mb-3 h-100">
       <div className="card-body">
 
         <h5 className="card-title text-primary">

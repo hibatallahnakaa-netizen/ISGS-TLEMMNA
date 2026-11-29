@@ -1,9 +1,10 @@
 
 import { Link } from 'react-router-dom';
+import '../styles/activities.css';
 
 function Home() {
   return (
-    <div className="container mt-4">
+    <div className="container mt-4 tlemmna-page">
 
       {/* Welcome section */}
       <section className="home-hero text-center rounded-4 p-5 mb-5">
