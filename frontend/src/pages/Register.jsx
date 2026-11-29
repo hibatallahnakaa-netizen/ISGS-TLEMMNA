@@ -5,11 +5,8 @@ import { Link, useNavigate } from 'react-router-dom';
 const API_URL = 'http://localhost:5000/api/auth';
 
 function Register() {
-  const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
     username: '',
-    email: '',
     password: '',
     confirmPassword: ''
   });
@@ -18,13 +15,13 @@ function Register() {
   const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const navigate = useNavigate();
 
-    setFormData((previousData) => ({
-      ...previousData,
-      [name]: value
-    }));
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -34,7 +31,6 @@ function Register() {
 
     if (
       !formData.username.trim() ||
-      !formData.email.trim() ||
       !formData.password ||
       !formData.confirmPassword
     ) {
@@ -47,17 +43,14 @@ function Register() {
       return;
     }
 
-    try {
-      setLoading(true);
+    setLoading(true);
 
+    try {
       const response = await fetch(`${API_URL}/register`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          username: formData.username,
-          email: formData.email,
+          username: formData.username.trim(),
           password: formData.password
         })
       });
@@ -68,84 +61,92 @@ function Register() {
         throw new Error(data.message || 'Registration failed.');
       }
 
-      setSuccess('Account created successfully!');
+      setSuccess('Account created successfully! Redirecting to login...');
 
-      setTimeout(() => {
-        navigate('/');
-      }, 1000);
-
+      setTimeout(() => navigate('/'), 1200);
     } catch (err) {
-      setError(err.message || 'Unable to connect to the server.');
+      setError(err.message || 'Unable to connect to server.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h1>Create an account</h1>
-      <p>Join the ISGS TLEMMNA community!</p>
+    <div className="form-page">
+      <div className="form-card">
+        <span className="eyebrow">YOU BELONG HERE ✳</span>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="username">Username</label>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            value={formData.username}
-            onChange={handleChange}
-            required
-          />
+        <h1>JOIN US!</h1>
+
+        <p className="section-description">
+          Create your account and become part of the ISGS community.
+        </p>
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="username">USERNAME</label>
+            <input
+              id="username"
+              className="form-control"
+              name="username"
+              value={formData.username}
+              onChange={handleChange}
+              placeholder="Choose a username"
+              autoComplete="username"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="password">PASSWORD</label>
+            <input
+              id="password"
+              className="form-control"
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="Create a password"
+              autoComplete="new-password"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="confirmPassword">CONFIRM PASSWORD</label>
+            <input
+              id="confirmPassword"
+              className="form-control"
+              type="password"
+              name="confirmPassword"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              placeholder="Enter your password again"
+              autoComplete="new-password"
+              required
+            />
+          </div>
+
+          {error && <div className="form-message">{error}</div>}
+
+          {success && (
+            <div className="form-message success">{success}</div>
+          )}
+
+          <button
+            className="btn btn-purple"
+            type="submit"
+            disabled={loading}
+            style={{ width: '100%' }}
+          >
+            {loading ? 'CREATING ACCOUNT...' : 'CREATE MY ACCOUNT ↗'}
+          </button>
+        </form>
+
+        <div className="form-footer">
+          Already a member? <Link to="/">LOG IN</Link>
         </div>
-
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        <div>
-          <label htmlFor="confirmPassword">Confirm password</label>
-          <input
-            type="password"
-            id="confirmPassword"
-            name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        {error && <p role="alert">{error}</p>}
-        {success && <p>{success}</p>}
-
-        <button type="submit" disabled={loading}>
-          {loading ? 'Creating account...' : 'Register'}
-        </button>
-      </form>
-
-      <p>
-        Already have an account? <Link to="/">Login</Link>
-      </p>
+      </div>
     </div>
   );
 }

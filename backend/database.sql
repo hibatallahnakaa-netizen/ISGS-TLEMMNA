@@ -1,4 +1,3 @@
-CREATE DATABASE isgs_tlemmna_db;
 USE isgs_tlemmna_db;
 
 CREATE TABLE users (

@@ -6,9 +6,6 @@ import { useAuth } from '../context/AuthContext';
 const API_URL = 'http://localhost:5000/api/auth';
 
 function Login() {
-  const navigate = useNavigate();
-  const { handleLogin } = useAuth();
-
   const [formData, setFormData] = useState({
     username: '',
     password: ''
@@ -17,13 +14,14 @@ function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
+  const { handleLogin } = useAuth();
+  const navigate = useNavigate();
 
-    setFormData((previousData) => ({
-      ...previousData,
-      [name]: value
-    }));
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
   };
 
   const handleSubmit = async (e) => {
@@ -35,15 +33,16 @@ function Login() {
       return;
     }
 
-    try {
-      setLoading(true);
+    setLoading(true);
 
+    try {
       const response = await fetch(`${API_URL}/login`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: formData.username.trim(),
+          password: formData.password
+        })
       });
 
       const data = await response.json();
@@ -52,62 +51,76 @@ function Login() {
         throw new Error(data.message || 'Login failed.');
       }
 
-      const loggedUser = data.user || data;
+      handleLogin({
+        id: data.id,
+        username: data.username
+      });
 
-      if (!loggedUser.username) {
-        throw new Error('The server response does not contain a username.');
-      }
-
-      handleLogin(loggedUser);
       navigate('/home');
-
     } catch (err) {
-      setError(err.message || 'Unable to connect to the server.');
+      setError(err.message || 'Unable to connect to server.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>
-      <h1>Login</h1>
-      <p>Welcome back to ISGS TLEMMNA!</p>
+    <div className="form-page">
+      <div className="form-card">
+        <span className="eyebrow">WELCOME BACK ✳</span>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="username">Username</label>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            value={formData.username}
-            onChange={handleChange}
-            required
-          />
+        <h1>HEY AGAIN!</h1>
+
+        <p className="section-description">
+          Your ISGS people are waiting. Let's get you in.
+        </p>
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="username">USERNAME</label>
+            <input
+              id="username"
+              className="form-control"
+              name="username"
+              value={formData.username}
+              onChange={handleChange}
+              placeholder="Your username"
+              autoComplete="username"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="password">PASSWORD</label>
+            <input
+              id="password"
+              className="form-control"
+              type="password"
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              placeholder="Your password"
+              autoComplete="current-password"
+              required
+            />
+          </div>
+
+          {error && <div className="form-message">{error}</div>}
+
+          <button
+            className="btn btn-purple"
+            type="submit"
+            disabled={loading}
+            style={{ width: '100%' }}
+          >
+            {loading ? 'LOGGING IN...' : 'LET ME IN ↗'}
+          </button>
+        </form>
+
+        <div className="form-footer">
+          New around here? <Link to="/register">JOIN THE COMMUNITY</Link>
         </div>
-
-        <div>
-          <label htmlFor="password">Password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-          />
-        </div>
-
-        {error && <p role="alert">{error}</p>}
-
-        <button type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Login'}
-        </button>
-      </form>
-
-      <p>
-        Don't have an account? <Link to="/register">Register</Link>
-      </p>
+      </div>
     </div>
   );
 }
