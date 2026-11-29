@@ -1,5 +1,5 @@
 
-import { Link, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 function NavBar() {
@@ -8,22 +8,24 @@ function NavBar() {
 
   const logout = () => {
     handleLogout();
-    navigate('/', { replace: true });
+    navigate('/');
   };
 
   return (
-    <nav>
-      <Link to="/home">ISGS TLEMMNA</Link>
+    <nav className="navbar">
+      <NavLink to="/home" className="brand">
+        TLEMMNA<span>✳</span>
+      </NavLink>
 
-      <div>
-        <Link to="/home">Home</Link>
-        <Link to="/list">Activities</Link>
+      <div className="nav-links">
+        <NavLink to="/home">HOME</NavLink>
+        <NavLink to="/list">ACTIVITIES</NavLink>
       </div>
 
-      <div>
-        <span>Welcome, {username}</span>
-        <button type="button" onClick={logout}>
-          Logout
+      <div className="nav-user">
+        <span>HI, {username}!</span>
+        <button className="btn btn-pink btn-small" onClick={logout}>
+          LOGOUT ↗
         </button>
       </div>
     </nav>
