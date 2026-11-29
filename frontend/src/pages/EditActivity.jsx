@@ -1,9 +1,9 @@
 
-import { useEffect, useState } from 'react';
-import { useNavigate, useParams, Link } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import ActivityForm from '../components/ActivityForm';
-
-const API_URL = 'http://localhost:5000/api/activities';
+import { getActivityById, updateActivity } from '../api';
+import '../styles/activities.css';
 
 function EditActivity() {
   const { id } = useParams();
@@ -13,61 +13,85 @@ function EditActivity() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  // Load the selected activity
   useEffect(() => {
-    fetch(`${API_URL}/${id}`)
-      .then(async (response) => {
-        const data = await response.json();
+    async function loadActivity() {
+      setLoading(true);
+      setError('');
+      setActivity(null);
 
-        if (!response.ok) {
-          throw new Error(data.message || 'Activity not found');
-        }
-
-        return data;
-      })
-      .then(setActivity)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, [id]);
-
-  const handleUpdate = async (formData) => {
-    const response = await fetch(`${API_URL}/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || 'Could not update activity.');
+      try {
+        const data = await getActivityById(id);
+        setActivity(data);
+      } catch (err) {
+        setError(err.message || 'Unable to load activity.');
+      } finally {
+        setLoading(false);
+      }
     }
 
-    navigate(`/activities/${id}`);
+    loadActivity();
+  }, [id]);
+
+  // Update the activity
+  const handleUpdate = async (formData) => {
+    await updateActivity(id, formData);
+
+    // Redirect after successful update
+    navigate('/list');
   };
 
-  if (loading) {
-    return <div className="loading-state">LOADING ACTIVITY...</div>;
-  }
-
-  if (error) {
-    return (
-      <div className="page-container">
-        <div className="form-message">{error}</div>
-        <Link to="/list" className="btn">BACK TO ACTIVITIES</Link>
-      </div>
-    );
-  }
-
   return (
-    <div className="page-container">
-      <span className="eyebrow">MAKE AN UPDATE</span>
-      <h1 className="section-title">EDIT ACTIVITY ✳</h1>
+    <div className="container mt-4 tlemmna-page">
 
-      <ActivityForm
-        initialData={activity}
-        onSubmit={handleUpdate}
-        submitLabel="SAVE CHANGES ↗"
-      />
+      <div className="row justify-content-center">
+
+        <div className="col-12 col-md-8 col-lg-6">
+
+          <h1 className="mb-3">
+            Edit Activity
+          </h1>
+
+          <p className="text-muted">
+            Update your activity information.
+          </p>
+
+          {loading && (
+            <p>Loading activity...</p>
+          )}
+
+          {error && (
+            <div className="alert alert-danger" role="alert">
+              {error}
+            </div>
+          )}
+
+          {!loading && !error && !activity && (
+            <div className="alert alert-warning">
+              Activity not found.
+            </div>
+          )}
+
+          {!loading && !error && activity && (
+            <ActivityForm
+              key={id}
+              initial={activity}
+              onSubmit={handleUpdate}
+              submitLabel="Save Changes"
+            />
+          )}
+
+          <Link
+            to="/list"
+            className="btn btn-outline-secondary mt-3"
+          >
+            Back to Activities
+          </Link>
+
+        </div>
+
+      </div>
+
     </div>
   );
 }

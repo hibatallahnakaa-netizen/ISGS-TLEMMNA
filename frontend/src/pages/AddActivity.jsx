@@ -1,40 +1,51 @@
 
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import ActivityForm from '../components/ActivityForm';
-
-const API_URL = 'http://localhost:5000/api/activities';
+import { addActivity } from '../api';
+import '../styles/activities.css';
 
 function AddActivity() {
   const navigate = useNavigate();
 
+  // Add a new activity
   const handleAdd = async (formData) => {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
-    });
+    await addActivity(formData);
 
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || 'Could not add activity.');
-    }
-
-    navigate(`/activities/${data.id}`);
+    // Redirect after successful creation
+    navigate('/list');
   };
 
   return (
-    <div className="page-container">
-      <span className="eyebrow">MAKE SOMETHING HAPPEN</span>
-      <h1 className="section-title">NEW ACTIVITY ✳</h1>
-      <p className="section-description">
-        Got an idea? Add an activity to the ISGS community.
-      </p>
+    <div className="container mt-4 tlemmna-page">
 
-      <ActivityForm
-        onSubmit={handleAdd}
-        submitLabel="CREATE ACTIVITY ↗"
-      />
+      <div className="row justify-content-center">
+
+        <div className="col-12 col-md-8 col-lg-6">
+
+          <h1 className="mb-3">
+            Add a New Activity
+          </h1>
+
+          <p className="text-muted">
+            Create a new moment with the ISGS community.
+          </p>
+
+          <ActivityForm
+            onSubmit={handleAdd}
+            submitLabel="Add Activity"
+          />
+
+          <Link
+            to="/list"
+            className="btn btn-outline-secondary mt-3"
+          >
+            Back to Activities
+          </Link>
+
+        </div>
+
+      </div>
+
     </div>
   );
 }

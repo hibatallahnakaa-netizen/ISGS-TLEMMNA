@@ -1,0 +1,200 @@
+
+/* ===================================
+   ISGS TLEMMNA - Activities Design
+   =================================== */
+
+/* Color palette */
+.tlemmna-page {
+  --tlemmna-primary: #7951b3;
+  --tlemmna-dark: #493069;
+  --tlemmna-lilac: #ede3fa;
+  --tlemmna-pink: #fce4ec;
+  --tlemmna-yellow: #fff1c7;
+  --tlemmna-background: #faf7fd;
+
+  background-color: var(--tlemmna-background);
+  color: var(--tlemmna-dark);
+  min-height: 85vh;
+  padding-top: 30px;
+  padding-bottom: 40px;
+  border-radius: 16px;
+}
+
+/* Page headings */
+.tlemmna-page h1,
+.tlemmna-page h2,
+.tlemmna-page h3,
+.tlemmna-page h5 {
+  color: var(--tlemmna-dark);
+  font-weight: 700;
+}
+
+/* Primary buttons */
+.tlemmna-page .btn-primary {
+  background-color: var(--tlemmna-primary);
+  border-color: var(--tlemmna-primary);
+  color: white;
+}
+
+.tlemmna-page .btn-primary:hover {
+  background-color: #654096;
+  border-color: #654096;
+}
+
+/* Outline buttons */
+.tlemmna-page .btn-outline-primary {
+  color: var(--tlemmna-primary);
+  border-color: var(--tlemmna-primary);
+}
+
+.tlemmna-page .btn-outline-primary:hover {
+  background-color: var(--tlemmna-primary);
+  border-color: var(--tlemmna-primary);
+  color: white;
+}
+
+/* Edit buttons */
+.tlemmna-page .btn-warning {
+  background-color: var(--tlemmna-yellow);
+  border-color: #e8cf80;
+  color: #6b5100;
+}
+
+.tlemmna-page .btn-warning:hover {
+  background-color: #ffe49a;
+}
+
+/* General button style */
+.tlemmna-page .btn {
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Cards */
+.tlemmna-page .card {
+  border: 1px solid #e9e0f3;
+  border-radius: 16px;
+  background-color: white;
+}
+
+.tlemmna-page .card-title {
+  color: var(--tlemmna-primary) !important;
+}
+
+/* Activity cards */
+.tlemmna-page .activity-card {
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.tlemmna-page .activity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(73, 48, 105, 0.12)
+              !important;
+}
+
+/* Home page */
+.tlemmna-page .home-hero {
+  background: linear-gradient(
+    135deg,
+    #ede3fa,
+    #fce4ec
+  );
+  color: var(--tlemmna-dark);
+}
+
+.tlemmna-page .home-hero .lead {
+  color: #69547d;
+}
+
+/* Home feature cards */
+.tlemmna-page .home-feature {
+  border: none;
+  transition: transform 0.2s ease;
+}
+
+.tlemmna-page .home-feature:hover {
+  transform: translateY(-5px);
+}
+
+.tlemmna-page .feature-discover {
+  background-color: var(--tlemmna-lilac);
+}
+
+.tlemmna-page .feature-connect {
+  background-color: var(--tlemmna-pink);
+}
+
+.tlemmna-page .feature-share {
+  background-color: var(--tlemmna-yellow);
+}
+
+/* Forms */
+.tlemmna-page .form-label {
+  color: var(--tlemmna-dark);
+  font-weight: 600;
+}
+
+.tlemmna-page .form-control {
+  border: 1px solid #dcd1e9;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.tlemmna-page .form-control:focus {
+  border-color: var(--tlemmna-primary);
+  box-shadow: 0 0 0 0.2rem
+              rgba(121, 81, 179, 0.15);
+}
+
+.tlemmna-page textarea {
+  resize: vertical;
+}
+
+/* Contact page */
+.tlemmna-page .contact-card {
+  border-top: 5px solid var(--tlemmna-primary);
+}
+
+.tlemmna-page .contact-card hr {
+  border-color: #dcd1e9;
+}
+
+/* Responsive design */
+@media (max-width: 576px) {
+  .tlemmna-page {
+    padding-top: 20px;
+    padding-bottom: 25px;
+  }
+
+  .tlemmna-page .home-hero {
+    padding: 25px 15px !important;
+  }
+
+  .tlemmna-page .display-5 {
+    font-size: 1.8rem;
+  }
+
+  .tlemmna-page .home-hero .btn {
+    width: 100%;
+  }
+
+  .tlemmna-page h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .tlemmna-page .btn,
+  .tlemmna-page .activity-card,
+  .tlemmna-page .home-feature {
+    transition: none;
+  }
+
+  .tlemmna-page .activity-card:hover,
+  .tlemmna-page .home-feature:hover {
+    transform: none;
+  }
+}
