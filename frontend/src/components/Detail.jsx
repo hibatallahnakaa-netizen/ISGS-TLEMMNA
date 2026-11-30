@@ -21,7 +21,7 @@ function Detail({
 
   // Redirect to the edit page
   const handleEdit = () => {
-    navigate('/edit/' + id);
+    navigate('/activities/edit/' + id);
   };
 
   // Confirm activity deletion
